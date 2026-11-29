@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Evolving Profile 6.2 — Local-First AI Memory Operating System</title>
+<meta name="description" content="Say goodbye to toy memory that only stores summaries. Give every AI agent on your machine a real local brain: 7 combos, 94.6% PersonaMem-32K, 164ms recall, 0 bytes to cloud, MIT." />
+<meta property="og:title" content="Evolving Profile 6.2 — Local-First AI Memory OS" />
+<meta property="og:description" content="Master Router, 5D Conditional Preferences, 3-Layer Scenario Summaries, Bi-Temporal Entity Graph, Tiered Recall/Research, Agent Process Memory & Live Prompt Journey Trace Graph." />
+<meta property="og:image" content="assets/ep-social-preview.png" />
+<style>
+  :root {
+    --bg: #0B0B0D;
+    --surface: #131317;
+    --surface-2: #1A1A21;
+    --ink: #F4F2EC;
+    --muted: rgba(244, 242, 236, 0.66);
+    --line: rgba(244, 242, 236, 0.12);
+    --orange: #FF4500;
+    --orange-soft: rgba(255, 69, 0, 0.14);
+    --green: #10B981;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    --font-mono: "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--font-sans);
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px); background: rgba(11, 11, 13, 0.82);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-in {
+    height: 64px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.01em; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 12px var(--orange); }
+  .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+  .nav-links a:hover { color: var(--ink); }
+  .lang-btn {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: transform 0.15s, border-color 0.15s;
+  }
+  .lang-btn:hover { border-color: var(--orange); transform: translateY(-1px); }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--orange); color: #0B0B0D; font-weight: 800;
+    padding: 12px 24px; border-radius: 10px; font-size: 15px;
+    transition: transform 0.15s, filter 0.15s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    font-weight: 700; padding: 12px 24px; border-radius: 10px; font-size: 15px;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .btn-ghost:hover { border-color: var(--orange); transform: translateY(-2px); }
+
+  /* Hero */
+  .hero { padding: 76px 0 56px; text-align: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+    background: var(--orange-soft); color: var(--orange);
+    border: 1px solid rgba(255, 69, 0, 0.35); padding: 6px 14px; border-radius: 999px;
+    margin-bottom: 22px; letter-spacing: 0.04em;
+  }
+  h1 {
+    font-size: clamp(36px, 5.2vw, 62px); font-weight: 900; line-height: 1.08;
+    letter-spacing: -0.03em; max-width: 960px; margin: 0 auto 20px;
+  }
+  h1 span { color: var(--orange); }
+  .hero-sub {
+    font-size: clamp(16px, 1.9vw, 20px); color: var(--muted);
+    max-width: 820px; margin: 0 auto 30px;
+  }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 42px; }
+
+  /* Video Card */
+  .video-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  }
+  .video-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--surface-2);
+    font-family: var(--font-mono); font-size: 13px; flex-wrap: wrap; gap: 10px;
+  }
+  .v-tabs { display: flex; gap: 8px; }
+  .v-tab {
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    padding: 5px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .v-tab.active { background: var(--orange); color: #0B0B0D; border-color: var(--orange); }
+  video { width: 100%; display: block; background: #000; max-height: 620px; }
+
+  /* Stats strip */
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px; margin: 44px 0 72px;
+  }
+  .stat {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .stat-v { font-size: 36px; font-weight: 900; color: var(--orange); line-height: 1.1; font-family: var(--font-mono); }
+  .stat-k { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+  /* Sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  .sec-k { font-family: var(--font-mono); font-size: 13px; font-weight: 800; color: var(--orange); letter-spacing: 0.12em; margin-bottom: 10px; text-transform: uppercase; }
+  h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .sec-desc { color: var(--muted); max-width: 760px; margin-bottom: 34px; font-size: 17px; }
+
+  /* 4 Walls */
+  .walls { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .wall {
+    background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--orange);
+    border-radius: 14px; padding: 24px;
+  }
+  .wall h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+  .wall p { font-size: 14px; color: var(--muted); }
+
+  /* 7 Combos */
+  .combos { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 18px; }
+  .combo {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px; transition: border-color 0.2s, transform 0.2s;
+  }
+  .combo:hover { border-color: var(--orange); transform: translateY(-2px); }
+  .combo-n { font-family: var(--font-mono); font-size: 13px; font-weight: 900; color: var(--orange); margin-bottom: 8px; }
+  .combo h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+  .combo p { font-size: 14.5px; color: var(--muted); }
+
+  /* Console gallery */
+  .console-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; }
+  .shot { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .shot img { width: 100%; display: block; }
+  .shot-cap { padding: 12px 16px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
+
+  /* Quick start */
+  .code-box {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 24px; font-family: var(--font-mono); font-size: 14px;
+    overflow-x: auto; position: relative;
+  }
+  .copy-btn {
+    position: absolute; top: 14px; right: 14px;
+    background: var(--surface-2); border: 1px solid var(--line); color: var(--ink);
+    padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .copy-btn:hover { border-color: var(--orange); }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 40px 0 60px;
+    text-align: center; color: var(--muted); font-size: 14px;
+  }
+  [data-lang="zh"] .en-only { display: none !important; }
+  [data-lang="en"] .zh-only { display: none !important; }
+</style>
+</head>
+<body data-lang="en">
+  <nav>
+    <div class="wrap nav-in">
+      <a class="brand" href="#">
+        <span class="brand-dot"></span>
+        <span>Evolving Profile 6.2</span>
+      </a>
+      <div class="nav-links">
+        <a href="#combos"><span class="en-only">7 Combos</span><span class="zh-only">七套组合拳</span></a>
+        <a href="#benchmarks"><span class="en-only">Benchmarks</span><span class="zh-only">实测数据</span></a>
+        <a href="#console"><span class="en-only">Console</span><span class="zh-only">控制台</span></a>
+        <a href="#quickstart"><span class="en-only">Quick Start</span><span class="zh-only">快速开始</span></a>
+        <a href="https://github.com/ccygod/evolving-profile" target="_blank" rel="noopener">GitHub ★</a>
+        <button class="lang-btn" id="langToggle" type="button">中文 / EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="pill">MIT OPEN SOURCE · 100% LOCAL-FIRST · 0 BYTES TO CLOUD</div>
+      <h1>
+        <span class="en-only">Say Goodbye to Toy Memory.<br/>Give Every AI a <span>Real Local Brain</span>.</span>
+        <span class="zh-only">告别只会存摘要的玩具记忆<br/>给你的所有 AI 装上<span>能打硬仗的本地大脑</span></span>
+      </h1>
+      <p class="hero-sub">
+        <span class="en-only">Shared across Claude Code, Claude Desktop, OpenAI Codex, Antigravity, Trae, WorkBuddy &amp; MCP. Built for high-pressure real-world workflows — not flat summaries or endless MEMORY.md files.</span>
+        <span class="zh-only">一套本地大脑打通 Claude Code、Claude Desktop、OpenAI Codex、Antigravity、Trae、WorkBuddy 与任意 MCP 客户端。专为高强度真实工作流打造，彻底告别扁平摘要与爆 Token。</span>
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://github.com/ccygod/evolving-profile" target="_blank" rel="noopener">
+          <span class="en-only">★ Star on GitHub</span><span class="zh-only">★ 去 GitHub 点 Star</span>
+        </a>
+        <a class="btn-ghost" href="https://github.com/ccygod/evolving-profile/releases/tag/v6.2.2" target="_blank" rel="noopener">
+          <span class="en-only">Download 1080p Films &amp; v6.2.2</span><span class="zh-only">下载 1080p 原片与 v6.2.2</span>
+        </a>
+        <a class="btn-ghost" href="#quickstart">
+          <span class="en-only">Quick Start →</span><span class="zh-only">3 分钟本地部署 →</span>
+        </a>
+      </div>
+
+      <div class="video-card">
+        <div class="video-bar">
+          <span>🎬 <span class="en-only">Official 5-Minute Launch Film</span><span class="zh-only">5 分钟官方发布片</span></span>
+          <div class="v-tabs">
+            <button class="v-tab active" id="tabEn" type="button">🇺🇸 English (5:12)</button>
+            <button class="v-tab" id="tabZh" type="button">🇨🇳 中文版 (5:04)</button>
+          </div>
+        </div>
+        <video id="heroVideo" controls playsinline preload="metadata" poster="assets/ep-social-preview.png">
+          <source id="heroVideoSrc" src="https://github.com/user-attachments/assets/4cf22d95-1d7a-4c70-b912-2e69eb123347" type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="stats" id="benchmarks">
+        <div class="stat"><div class="stat-v">94.6%</div><div class="stat-k"><span class="en-only">PersonaMem-32K (35/37 blind)</span><span class="zh-only">PersonaMem-32K（37题盲测）</span></div></div>
+        <div class="stat"><div class="stat-v">164 ms</div><div class="stat-k"><span class="en-only">Median Local Recall Latency</span><span class="zh-only">本地中位召回延迟</span></div></div>
+        <div class="stat"><div class="stat-v">-52.7%</div><div class="stat-k"><span class="en-only">HNSW Index (146MB → 69MB @ 75K)</span><span class="zh-only">7.5 万条压测索引砍半</span></div></div>
+        <div class="stat"><div class="stat-v">0 Bytes</div><div class="stat-k"><span class="en-only">Uploaded to Cloud · Noise 18.3%→0%</span><span class="zh-only">上传云端 · 低价值噪音归零</span></div></div>
+      </div>
+    </header>
+
+    <section>
+      <div class="sec-k"><span class="en-only">The Industry Dead End</span><span class="zh-only">现有跨 Agent 记忆工具的四堵死墙</span></div>
+      <h2><span class="en-only">Why Flat Summaries &amp; Vector RAG Break Under Real Work</span><span class="zh-only">为什么简单摘要、向量库和 MEMORY.md 扛不住高强度工作？</span></h2>
+      <div class="walls">
+        <div class="wall">
+          <h3><span class="en-only">01 · Incomplete Recall</span><span class="zh-only">01 · 查不全</span></h3>
+          <p><span class="en-only">Ask "List every client project I built in the last 3 months" — vector top-k grabs a few hits and silently misses the rest.</span><span class="zh-only">问“前三个月我给哪些客户开发过哪些项目，全梳理出来”，向量 Top-K 东漏一个、西拼一个，永远查不全。</span></p>
+        </div>
+        <div class="wall">
+          <h3><span class="en-only">02 · AI-Sounding Writing</span><span class="zh-only">02 · 写不准、AI 味重</span></h3>
+          <p><span class="en-only">A flat "user likes concise" note cannot merge nuanced habits with complex relationships across you, your company, clients &amp; projects.</span><span class="zh-only">靠一句干巴巴的“用户喜欢简洁”，融合不了个人长期习惯与个人/公司/客户/本次项目之间的复杂关系。</span></p>
+        </div>
+        <div class="wall">
+          <h3><span class="en-only">03 · Token Blowouts</span><span class="zh-only">03 · 爆 Token</span></h3>
+          <p><span class="en-only">Traditional memory only has two settings: a thin summary or 10,000 words of raw transcript that explodes your context window.</span><span class="zh-only">传统记忆只有“干瘪摘要”和“上万字原文”两档，跨几十轮对话要么漏细节、要么直接把上下文 Token 炸穿。</span></p>
+        </div>
+        <div class="wall">
+          <h3><span class="en-only">04 · No Lessons Learned</span><span class="zh-only">04 · 不长记性</span></h3>
+          <p><span class="en-only">An agent spends two hours climbing out of a bug pit — next session or next host falls right back into the exact same trap.</span><span class="zh-only">Agent 折腾两小时填平的故障，下次换个任务或换个宿主又重蹈覆辙，口头说“修好了”却没证据。</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="combos">
+      <div class="sec-k"><span class="en-only">Architecture</span><span class="zh-only">核心架构</span></div>
+      <h2><span class="en-only">The 7 Engineered Combos of Evolving Profile 6.2</span><span class="zh-only">Evolving Profile 6.2 的七套硬核组合拳</span></h2>
+      <div class="combos">
+        <div class="combo"><div class="combo-n">COMBO 01</div><h3><span class="en-only">Master Router + Layered Maps</span><span class="zh-only">总路由 + 多层轻量导航地图</span></h3><p><span class="en-only">Scans topic map, preference map &amp; task state first. Simple prompts get zero interruption; complex tasks inject the fewest tokens for the cleanest memory pack.</span><span class="zh-only">先扫主题地图、偏好地图与任务状态，结合提示词智能判断：简单问题零打扰，复杂任务用最少 Token 拿最完整干净的记忆。</span></p></div>
+        <div class="combo"><div class="combo-n">COMBO 02</div><h3><span class="en-only">5D Conditional Preferences</span><span class="zh-only">五维度条件偏好 + 硬护栏与例外</span></h3><p><span class="en-only">Communication, Learning, Analysis, Collaboration &amp; Delivery — every rule carries conditions, hard guardrails ("no test, never claim done") &amp; exception clauses ("just give me a draft").</span><span class="zh-only">沟通/学习/分析/协作/交付五大维度实时提炼：汇报先结论、学原理先直觉、选型排 P0/P1、未验证不喊完成；一句“先给草案”护栏立刻让路。</span></p></div>
+        <div class="combo"><div class="combo-n">COMBO 03</div><h3><span class="en-only">3-Layer Scenario Summaries</span><span class="zh-only">三层情景摘要</span></h3><p><span class="en-only">Say "continue from yesterday": Compact locks goal &amp; blocker in ms, Standard/Full expand on demand, and read_source() verifies the exact original line.</span><span class="zh-only">只甩一句“接着昨天那个”，紧凑层毫秒锁定目标与卡点，按需展开标准/完整层，关键一句才调 read_source() 回读原文，告别爆 Token。</span></p></div>
+        <div class="combo"><div class="combo-n">COMBO 04</div><h3><span class="en-only">Entity Graph + Bi-Temporal Facts</span><span class="zh-only">实体关系图谱 + 双时态事实</span></h3><p><span class="en-only">Weaves people, company, clients &amp; projects with valid_from / superseded_by. SQLite last month, Postgres last week — old decisions stamped obsolete automatically.</span><span class="zh-only">把个人、公司、客户、项目织成关系网并叠加双时态标记：上个月 SQLite、上周改 Postgres，旧结论自动盖章作废，只推最新真相。</span></p></div>
+        <div class="combo"><div class="combo-n">COMBO 05</div><h3><span class="en-only">Tiered Recall + Research</span><span class="zh-only">分级检索引擎（Recall + Research）</span></h3><p><span class="en-only">Single-point lookups hit Recall in 164ms; cross-time multi-client inventories escalate to Research + exhaustive paging without skipping a single page.</span><span class="zh-only">单点问题走 Recall 164ms 秒回；跨时间多客户盘点自动升级 Research 与全量分页检索，一页不漏，句句可溯源。</span></p></div>
+        <div class="combo"><div class="combo-n">COMBO 06</div><h3><span class="en-only">Independent Agent Process Memory</span><span class="zh-only">独立 Agent 过程记忆平面</span></h3><p><span class="en-only">Stores failure triggers, fix paths &amp; independent verification evidence separately. Claiming "it's fixed" without proof is stamped unverified.</span><span class="zh-only">独立沉淀踩坑特征、修复路径与验证证据；口头说“修好了”没证据一律盖章待验证，下次换个 Agent 直接绕开暗礁。</span></p></div>
+        <div class="combo"><div class="combo-n">COMBO 07</div><h3><span class="en-only">Full-Path Visual Trace Graph</span><span class="zh-only">全链路可视化追踪图</span></h3><p><span class="en-only">0.5s live Prompt Journey UI reveals every route, preference/fact hit, filtered noise, injected pack &amp; token cost — ending the memory black box forever.</span><span class="zh-only">0.5 秒实时 Prompt Journey 链路图：这次对话走了哪条路由、命中了什么、滤掉了什么、注入了多少 Token，一清二楚，彻底打破黑盒。</span></p></div>
+      </div>
+    </section>
+
+    <section id="console">
+      <div class="sec-k"><span class="en-only">Visual Observability</span><span class="zh-only">全新明暗双主题控制台</span></div>
+      <h2><span class="en-only">Dual-Theme Workspace · Constellations &amp; 0.5s Prompt Journey</span><span class="zh-only">暖白亮色 / 深曜石暗色 · 记忆星座图与实时链路透视</span></h2>
+      <div class="console-grid">
+        <div class="shot"><img src="assets/ep-console-light.png" alt="Light Console" /><div class="shot-cap">Warm Alabaster · Light Mode</div></div>
+        <div class="shot"><img src="assets/ep-console-dark.png" alt="Dark Console" /><div class="shot-cap">Deep Obsidian · Dark Mode</div></div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <div class="sec-k"><span class="en-only">Get Started</span><span class="zh-only">三分钟本地启动</span></div>
+      <h2><span class="en-only">Run 100% Locally on Your Machine</span><span class="zh-only">一条命令克隆，全本地零云端运行</span></h2>
+      <div class="code-box">
+        <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+<pre><code>git clone https://github.com/ccygod/evolving-profile.git
+cd evolving-profile
+# See README for 1-command macOS / Linux / Windows setup &amp; MCP host bridges
+open https://github.com/ccygod/evolving-profile#ep-quick-start</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Evolving Profile 6.2 · MIT License · <a href="https://github.com/ccygod/evolving-profile" style="color:var(--orange);">github.com/ccygod/evolving-profile</a>
+    </div>
+  </footer>
+
+<script>
+  const VID_EN = "https://github.com/user-attachments/assets/4cf22d95-1d7a-4c70-b912-2e69eb123347";
+  const VID_ZH = "https://github.com/user-attachments/assets/57920547-6132-49bd-9d5d-4fc6e2414db6";
+  const vid = document.getElementById("heroVideo");
+  const src = document.getElementById("heroVideoSrc");
+  const tabEn = document.getElementById("tabEn");
+  const tabZh = document.getElementById("tabZh");
+
+  function setVideo(lang) {
+    src.src = lang === "zh" ? VID_ZH : VID_EN;
+    vid.load();
+    tabEn.classList.toggle("active", lang === "en");
+    tabZh.classList.toggle("active", lang === "zh");
+  }
+  tabEn.onclick = () => setVideo("en");
+  tabZh.onclick = () => setVideo("zh");
+
+  function setLang(lang) {
+    document.body.setAttribute("data-lang", lang);
+    setVideo(lang);
+  }
+  document.getElementById("langToggle").onclick = () => {
+    const cur = document.body.getAttribute("data-lang");
+    setLang(cur === "en" ? "zh" : "en");
+  };
+  if ((navigator.language || "").toLowerCase().startsWith("zh")) {
+    setLang("zh");
+  }
+  document.getElementById("copyBtn").onclick = () => {
+    navigator.clipboard.writeText("git clone https://github.com/ccygod/evolving-profile.git && cd evolving-profile");
+    document.getElementById("copyBtn").textContent = "Copied ✓";
+    setTimeout(() => (document.getElementById("copyBtn").textContent = "Copy"), 1800);
+  };
+</script>
+</body>
+</html>
