@@ -9,14 +9,14 @@
 [![100% 本地优先](https://img.shields.io/badge/100%25-本地优先-6366f1?style=flat-square)](#architecture)
 [![MCP 热重载](https://img.shields.io/badge/MCP-零停机热重载-f59e0b?style=flat-square)](host-adapter)
 
-### **真正能进生产的本地优先 AI 记忆操作系统 — 94.6% PersonaMem-32K · 164ms 极速召回 · 零云端锁定**
+### **告别只会存摘要的玩具记忆 — 给你的所有 AI，装上真正能打硬仗的本地大脑**
 
-**给你电脑里所有 AI 装上同一个永久、可溯源的本地大脑。**<br/>
-*彻底告别每次在 Claude Code、Claude Desktop、OpenAI Codex、Antigravity、Trae、WorkBuddy 与豆包协作之间切换时，都要重新交代项目背景、写作习惯和踩坑历史的噩梦。*
+**94.6% PersonaMem-32K · 164ms 极速召回 · 7.5 万条生产压测 · 上传云端 0 字节**<br/>
+*把 Agent 放进高强度工作流，普通摘要、向量库和越写越长的 `MEMORY.md` 立刻撞上四堵墙：**查不全、写不准、爆 Token、不长记性**。Evolving Profile 6.2 用**七套硬核组合拳**全面击穿，一次部署，打通 Claude Code、Claude Desktop、OpenAI Codex、Antigravity、Trae、WorkBuddy 与豆包协作。*
 
-> **为什么重度 AI 开发者用一次就回不去：** PersonaMem-32K 严格盲测 **94.6% (35/37)**（领先主流记忆系统公开成绩 **+8.0 个百分点**，4 项核心能力 **100% 满分**）· LongMemEval-S **91.7% (11/12)** · 中位召回仅 **164.5 ms** · **100% 原文溯源防幻觉** · 经 **75,000+ 真实生产记忆**压测，向量索引体积直降 **52.7%**。([全部可复现脚本与原始战报 →](benchmarks/README.md))
+> **为什么重度 AI 开发者用一次就回不去：** PersonaMem-32K 严格盲测 **94.6% (35/37)**（4 项核心能力 **100% 满分**）· LongMemEval-S **91.7% (11/12)** · 中位召回仅 **164.5 ms** · **100% 原文溯源防幻觉（`read_source`）** · 经 **75,000+ 真实生产记忆**压测，HNSW 索引砍半（**-52.7%**），低价值噪音从 **18.3% 降至 0%**。([全部可复现脚本与原始战报 →](benchmarks/README.md))
 
-[English](README.md) · [快速开始](#ep-quick-start) · [五维条件偏好](#five-dimensional-preferences) · [7.5 万条实测数据](#production-proven-at-75k-units) · [系统架构](#architecture) · [完整技术详版](docs/DEEP-DIVE-中文.md)
+[English](README.md) · [快速开始](#ep-quick-start) · [七套组合拳](#five-dimensional-preferences) · [7.5 万条实测数据](#production-proven-at-75k-units) · [系统架构](#architecture) · [完整技术详版](docs/DEEP-DIVE-中文.md)
 
 <br/>
 
@@ -24,27 +24,39 @@
 
 </div>
 
-### 🎬 68 秒官方发布视频（中文旁白 + 同步字幕，点击直接在线播放，无需下载）
+### 🎬 5 分钟官方发布片 — 中文版（点击直接在线播放，无需下载）
 
-https://github.com/user-attachments/assets/1ef760e7-e7a1-4a54-9ada-3913cb558b13
+https://github.com/user-attachments/assets/57920547-6132-49bd-9d5d-4fc6e2414db6
+
+<details>
+<summary><b>🇺🇸 Official Launch Film — English Version (5 min · Plays Inline)</b> · 1080p 高清原片可在 <a href="https://github.com/ccygod/evolving-profile/releases/tag/v6.2.2">v6.2.2 Release</a> 下载</summary>
+
+https://github.com/user-attachments/assets/4cf22d95-1d7a-4c70-b912-2e69eb123347
+
+</details>
 
 ---
 
 ## 为什么需要 Evolving Profile？
 
-大多数 AI 记忆工具只停留在“把聊天记录扔进向量库再做 Top-K 检索”。一旦你每天在多个 AI 宿主里高强度工作，扁平向量记忆很快就会崩坏：偏好互相打架、助手没经证实的猜测污染后续召回、向量索引越滚越大、从 Claude 切到 Codex 又一切清零。
+市面上的跨 Agent 个人记忆系统大多只做三件事：把对话压缩成摘要、把关键词向量化丢进数据库，或者攒一个越写越长的 `MEMORY.md`。简单问答够用，但一进高强度工作流，立刻撞上**整个行业的四堵死墙**：
 
-**Evolving Profile（EP）** 是一套从真实高强度生产痛点中重构诞生的**独立、可观测、本地优先的 AI 记忆与行为操作系统**：
+1. **查不全** — 问它“前三个月我给哪些客户开发过哪些项目，全给我梳理出来”，向量 Top-K 东漏一个、西拼一个。
+2. **写不准、AI 味重** — 靠一句干巴巴的“用户喜欢简洁”，根本融合不了你的长期写作习惯，以及个人、公司、客户、本次项目之间的复杂关系。
+3. **爆 Token** — 传统记忆只有“干瘪摘要”和“上万字原文”两档，跨几十轮历史对话要么漏细节、要么直接把上下文 Token 炸穿。
+4. **不长记性** — Agent 折腾两小时才填平的坑，下次换个任务、换个工具又重蹈覆辙。
 
-| 核心能力 | 宿主原生记忆 | 常规向量 RAG / 云端记忆 | **Evolving Profile 6.2** |
-| :--- | :---: | :---: | :---: |
-| **跨宿主共享大脑**（Claude / Codex / Antigravity / Trae…） | 锁定单一宿主 | 仅提供 SDK / API | **原生 Hook、转录适配器与受控 MCP 全打通** |
-| **个人偏好建模** | 扁平文字条 | 混在普通事实里 | **五维条件偏好 + `hard_guardrail` 强制分级 + 不可变修订契约** |
-| **Agent 过程经验复用** | 无 | 与用户事实混存 | **独立经验平面：记录失败、修复路径与验证证据** |
-| **证据溯源与防幻觉** | 黑盒注入 | 向量相似度 Top-K | **每条召回带回执 + 原文回读（`read_source`）证据分级** |
-| **7.5 万条级存储治理** | 不可控 | 索引无限膨胀 | **`halfvec` 半精度 + 热温分级 + zstd 可逆归档** |
-| **可视化全链路可观测** | 简单列表 | 基础 API / 表格 | **记忆/偏好星座图 + 0.5 秒 Prompt Journey 全链路回执图** |
-| **MCP 服务运维** | 手动重启 | 手动重启 | **原地 `exec` 零停机热重载 + Schema 漂移与失败审计** |
+**Evolving Profile（EP 6.2）** 用**七套组合拳**全面击穿，100% 跑在你自己电脑上，上传云端 **0 字节**：
+
+| EP 6.2 七套组合拳 | 取代传统做法 | 真实工作流收益 |
+| :--- | :--- | :--- |
+| **01. 总路由 + 多层轻量导航地图** | 把海量记忆盲塞上下文 | 先扫主题地图、偏好地图与任务状态 — **用最少的 Token，拿到最完整、最干净的记忆** |
+| **02. 五维度条件偏好** | 扁平“用户喜欢简洁”标签 | 实时提炼**沟通/学习/分析/协作/交付**五大维度，每条带条件、**硬护栏**与**例外条款** |
+| **03. 三层情景摘要** | 干瘪摘要 vs 上万字原文 | **紧凑 → 标准 → 完整**按需展开，关键一句才调 `read_source` 回读原文，彻底告别爆 Token |
+| **04. 实体关系图谱 + 双时态事实** | 互相打架的扁平向量块 | 编织个人/公司/客户/项目关系网，叠加 `valid_from` / `superseded_by`，旧结论自动盖章作废 |
+| **05. 分级检索引擎（`Recall` + `Research`）** | 单一向量 Top-K | 单点问题 **164 ms `Recall`** 秒回；跨时间多对象盘点自动升级 **`Research` + 全量分页查全** |
+| **06. 独立 Agent 过程记忆平面** | 踩坑日志混进用户事实 | 独立沉淀失败特征、修复路径与**验证证据**；口头“修好了”没证据一律盖章待验证 |
+| **07. 全链路可视化追踪图** | 记忆注入黑盒玄学 | 0.5 秒实时 **Prompt Journey** 链路图：走哪条路由、命中什么、滤掉什么、花多少 Token 一清二楚 |
 
 ---
 

@@ -9,14 +9,14 @@
 [![100% Local-First](https://img.shields.io/badge/100%25-Local--First-6366f1?style=flat-square)](#architecture)
 [![MCP Ready](https://img.shields.io/badge/MCP-Live%20Reload-f59e0b?style=flat-square)](host-adapter)
 
-### **The Local-First AI Memory Operating System — 94.6% PersonaMem-32K · 164ms Recall · Zero Cloud Lock-In**
+### **Say Goodbye to Toy Memory That Only Stores Summaries — Give Every AI You Use a Real Local Brain, Built for Hard Battles**
 
-**Give every AI agent on your machine one permanent, source-audited brain.**<br/>
-*Stop re-explaining your projects, coding standards, preferences, and past fixes every time you switch between Claude Code, Claude Desktop, OpenAI Codex, Antigravity, Trae, WorkBuddy & Doubao Work.*
+**94.6% PersonaMem-32K · 164ms Recall · 75K-Scale Governance · Zero Bytes Uploaded to the Cloud**<br/>
+*Put your agents into a real high-pressure workflow and flat summaries / vector RAG / endless `MEMORY.md` files hit four walls: **incomplete recall**, **imprecise writing**, **token blowouts**, and **no lessons learned**. Evolving Profile 6.2 breaks all four with **7 engineered combos** — shared across Claude Code, Claude Desktop, OpenAI Codex, Antigravity, Trae, WorkBuddy & Doubao Work.*
 
-> **Why developers switch to EP on day one:** **94.6% (35/37)** on PersonaMem-32K (**+8.0 pts** over Hindsight's published 86.6%, with **100%** across 4 core categories) · **91.7% (11/12)** on LongMemEval-S · **164.5 ms** median recall · **100% original-source attribution** · battle-tested on **75,000+ real production memories** with **-52.7%** smaller vector indexes. ([Reproduce every number →](benchmarks/README.md))
+> **Why power users switch to EP on day one:** **94.6% (35/37)** strictly blind on PersonaMem-32K (**100%** across 4 core categories) · **91.7% (11/12)** on LongMemEval-S · **164.5 ms** median recall · **100% original-source attribution (`read_source`)** · battle-tested on **75,000+ real production memories** with **-52.7%** smaller HNSW indexes and **18.3% → 0%** low-value noise. ([Reproduce every number →](benchmarks/README.md))
 
-[简体中文](README-中文.md) · [Quick Start](#ep-quick-start) · [5D Preferences](#five-dimensional-preferences) · [75K Scale Benchmarks](#production-proven-at-75k-units) · [Architecture](#architecture) · [Deep Dive](docs/DEEP-DIVE.md)
+[简体中文](README-中文.md) · [Quick Start](#ep-quick-start) · [7 Combos](#five-dimensional-preferences) · [75K Benchmarks](#production-proven-at-75k-units) · [Architecture](#architecture) · [Deep Dive](docs/DEEP-DIVE.md)
 
 <br/>
 
@@ -24,27 +24,39 @@
 
 </div>
 
-### 🎬 Watch the 70-Second Launch Video (English Voiceover + Subtitles, Plays Inline)
+### 🎬 Official Launch Film (5 min · English — Plays Inline)
 
-https://github.com/user-attachments/assets/661a37ad-4dbd-400e-95f2-357ef6040b77
+https://github.com/user-attachments/assets/4cf22d95-1d7a-4c70-b912-2e69eb123347
+
+<details>
+<summary><b>🇨🇳 中文官方发布片（5 分钟完整版 · 点击展开在线播放）</b> · Full 1080p HD downloads in <a href="https://github.com/ccygod/evolving-profile/releases/tag/v6.2.2">v6.2.2 Release</a></summary>
+
+https://github.com/user-attachments/assets/57920547-6132-49bd-9d5d-4fc6e2414db6
+
+</details>
 
 ---
 
 ## Why Evolving Profile?
 
-Most AI memory tools stop at dumping flat text snippets into a vector database. When you actually use AI coding and research agents every day across multiple hosts, flat memory breaks down fast: preferences contradict each other, unconfirmed assistant hallucinations pollute future recalls, vector indexes bloat, and switching from Claude to Codex means starting from scratch.
+Most cross-agent memory tools squeeze conversations into flat summaries, dump keywords into a vector database, or keep growing one endless `MEMORY.md`. That works for simple Q&A—until real high-pressure work hits **four shared dead ends**:
 
-**Evolving Profile (EP)** is an **independent, observable, local-first AI Memory Operating System** engineered from production pain points:
+1. **Incomplete recall** — Ask *"List every client project I built in the last 3 months"* and vector top-k misses half of them.
+2. **Imprecise, AI-sounding writing** — A flat `"user likes concise"` tag can't combine your nuanced writing habits with the tangled web of you, your company, clients, and the current project.
+3. **Token blowouts** — Traditional memory only has two settings: a thin summary or 10,000 words of raw transcript.
+4. **No lessons learned** — When an agent spends two hours climbing out of a pit, the next session or next tool falls right back in.
 
-| Capability | Native Host Memory | Generic Vector RAG / Cloud Memory | **Evolving Profile 6.2** |
-| :--- | :---: | :---: | :---: |
-| **Cross-host shared memory** (Claude, Codex, Antigravity, Trae…) | Locked to 1 host | SDK / API only | **Native hooks, transcript adapters & MCP** |
-| **User preferences** | Flat text notes | Unstructured facts | **5D conditional preferences + `hard_guardrail` enforcement + immutable revisions** |
-| **Agent execution memory** | None | Mixed with user facts | **Dedicated plane: failures, repairs & verified strategies** |
-| **Anti-hallucination / Evidence audit** | Black box | Vector top-k | **Source-linked receipts + original-source readback (`read_source`)** |
-| **75K+ scale storage governance** | Opaque | Grows unbounded | **`halfvec` + hot/warm tiering + zstd tool-log archiving (100% reversible)** |
-| **Visual observability** | Settings list | API / basic table | **Memory & Preference Constellations + 0.5s Prompt Journey link map** |
-| **MCP server operations** | Manual restart | Manual restart | **In-place live code reload (`exec`) + schema-drift & failure audit** |
+**Evolving Profile (EP 6.2)** breaks all four walls with **7 engineered combos** running 100% locally on your machine:
+
+| The 7 Combos of EP 6.2 | What It Replaces | What Changes in Practice |
+| :--- | :--- | :--- |
+| **01. Master Router + Layered Maps** | Blindly dumping memories into context | Scans topic map, preference map & task state first — **fewest tokens, most complete & cleanest memory** |
+| **02. 5D Conditional Preferences** | Flat `"user likes concise"` note | Real-time extraction across **5 dimensions** with explicit conditions, **`hard_guardrail`** & exceptions |
+| **03. 3-Layer Scenario Summaries** | Binary thin summary vs raw transcript | **Compact → Standard → Full** on-demand expansion + `read_source` on the exact key line |
+| **04. Entity Graph + Bi-Temporal Facts** | Flat vector chunks that contradict | Weaves people, company, clients & projects with `valid_from` / `superseded_by` — old facts stamped obsolete |
+| **05. Tiered Retrieval (`Recall` + `Research`)** | Vector top-k only | **164 ms `Recall`** for single-point lookups; **`Research` + exhaustive paging** for 100%-coverage inventories |
+| **06. Independent Agent Process Memory** | Mixing debug logs into user facts | Stores failure triggers, fix paths & **independent verification evidence** — `"it's fixed"` without proof is stamped unverified |
+| **07. Full-Path Visual Trace Graph** | Memory black box | Live **Prompt Journey** map shows every route, hit, filtered noise, injected packet & token cost in 0.5s |
 
 ---
 
