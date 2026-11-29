@@ -16,7 +16,7 @@
 
 > **为什么重度 AI 开发者用一次就回不去：** PersonaMem-32K 严格盲测 **94.6% (35/37)**（4 项核心能力 **100% 满分**）· LongMemEval-S **91.7% (11/12)** · 中位召回仅 **164.5 ms** · **100% 原文溯源防幻觉（`read_source`）** · 经 **75,000+ 真实生产记忆**压测，HNSW 索引砍半（**-52.7%**），低价值噪音从 **18.3% 降至 0%**。([全部可复现脚本与原始战报 →](benchmarks/README.md))
 
-[English](README.md) · [快速开始](#ep-quick-start) · [七套组合拳](#five-dimensional-preferences) · [7.5 万条实测数据](#production-proven-at-75k-units) · [系统架构](#architecture) · [完整技术详版](docs/DEEP-DIVE-中文.md)
+[🌐 官方双语站](https://ccygod.github.io/evolving-profile/) · [📺 B站高清版](https://www.bilibili.com/video/BV1ya15z2EYG) · [▶ YouTube (EN)](https://youtu.be/f6iqlIRkDe0) · [English](README.md) · [快速开始](#ep-quick-start) · [七套组合拳](#five-dimensional-preferences) · [7.5 万条实测](#production-proven-at-75k-units)
 
 <br/>
 

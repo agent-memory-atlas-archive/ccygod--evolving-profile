@@ -16,7 +16,7 @@
 
 > **Why power users switch to EP on day one:** **94.6% (35/37)** strictly blind on PersonaMem-32K (**100%** across 4 core categories) · **91.7% (11/12)** on LongMemEval-S · **164.5 ms** median recall · **100% original-source attribution (`read_source`)** · battle-tested on **75,000+ real production memories** with **-52.7%** smaller HNSW indexes and **18.3% → 0%** low-value noise. ([Reproduce every number →](benchmarks/README.md))
 
-[简体中文](README-中文.md) · [Quick Start](#ep-quick-start) · [7 Combos](#five-dimensional-preferences) · [75K Benchmarks](#production-proven-at-75k-units) · [Architecture](#architecture) · [Deep Dive](docs/DEEP-DIVE.md)
+[🌐 Official Site](https://ccygod.github.io/evolving-profile/) · [▶ YouTube (EN)](https://youtu.be/f6iqlIRkDe0) · [📺 Bilibili (中文)](https://www.bilibili.com/video/BV1ya15z2EYG) · [简体中文](README-中文.md) · [Quick Start](#ep-quick-start) · [7 Combos](#five-dimensional-preferences) · [75K Benchmarks](#production-proven-at-75k-units)
 
 <br/>
 
